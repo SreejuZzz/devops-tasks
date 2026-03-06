@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Practical Assessment - Level 1 (V2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: #e2e8f0;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .task-card {
+            transition: transform 0.2s ease;
+        }
+        .task-card:hover {
+            transform: translateY(-2px);
+        }
+        .sticky-timer {
+            position: sticky;
+            top: 1rem;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="bg-indigo-950 text-white p-8 rounded-2xl shadow-xl mb-8 flex flex-col md:row justify-between items-center border-b-4 border-indigo-500">
+            <div class="text-center md:text-left">
+                <h1 class="text-3xl font-bold mb-2 tracking-tight">DevOps Practical Mock Exam <span class="text-indigo-400">V2</span></h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 text-slate-400 text-sm">
+                    <p>Examiner: <b class="text-white">Sreejith MS</b></p>
+                    <p>Date: <b class="text-white">03-01-2026</b></p>
+                    <div class="flex gap-4 mt-2 md:mt-0">
+                        <span>Difficulty: <b class="text-green-400">3/10 (Easy)</b></span>
+                        <span>•</span>
+                        <span>Total Marks: <b>100</b></span>
+                        <span>•</span>
+                        <span>Passing: <b class="text-red-400">80</b></span>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 md:mt-0 bg-slate-800 p-4 rounded-xl border border-slate-700 text-center sticky-timer shadow-2xl">
+                <p class="text-xs uppercase tracking-widest text-slate-400 mb-1">Time Remaining</p>
+                <p id="timer" class="text-3xl font-mono font-bold text-yellow-400">03:00:00</p>
+            </div>
+        </header>
+
+        <!-- Instructions -->
+        <section class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl mb-8 shadow-sm">
+            <h2 class="text-lg font-bold text-blue-800 mb-2">Instructions for Candidates</h2>
+            <ul class="list-disc ml-5 text-blue-900 space-y-1 text-sm">
+                <li>Use official documentation where necessary.</li>
+                <li><b>Repository:</b> All code must be stored in a GitHub repository created in Task 4.</li>
+                <li><b>Infrastructure:</b> Terminate all AWS resources after the assessment to avoid costs.</li>
+                <li><b>Evidence:</b> Take screenshots of the AWS Console (4 instances) and Jenkins build success.</li>
+                <li><b>Note:</b> The passing score for this session is <b>80/100</b>.</li>
+            </ul>
+        </section>
+
+        <!-- Exam Sections -->
+        <div class="space-y-6">
+            
+            <!-- Task 1: Linux -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 1: System Admin & Security</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">10 Marks</span>
+                </div>
+                <p class="text-slate-600 mb-4">Perform core system administration tasks on your local Linux machine or a test VM.</p>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a new user group named <code>devops_team</code> and a user <code>intern_dev</code>. Add the user to the group.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a directory <code>/opt/deployment</code>. Set permissions so that only members of <code>devops_team</code> can write to it, but everyone can read it.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Write a command to extract all "ERROR" entries from <code>/var/log/syslog</code> (or <code>/var/log/messages</code>) and save them to <code>error_report.txt</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 2: Terraform -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 2: Cloud Scaling (Terraform & AWS)</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">15 Marks</span>
+                </div>
+                <p class="text-slate-600 mb-4">Provision a multi-node environment on AWS using Terraform.</p>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a Terraform script to launch <b>4 EC2 instances</b> (t2.micro) using a single resource block with <code>count</code>.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Assign a Name tag to each instance using the format <code>Web-Server-0</code> to <code>Web-Server-3</code>.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Configure a Security Group allowing SSH (22) and HTTP (80) and attach it to all 4 instances.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 3: Ansible -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 3: Fleet Management (Ansible)</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">15 Marks</span>
+                </div>
+                <p class="text-slate-600 mb-4">Configure the 4 instances created in Task 2 using Ansible.</p>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create an Ansible <code>inventory</code> file containing the IP addresses of the 4 AWS instances.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Write a playbook to install <b>Nginx</b> on all 4 servers simultaneously.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Use the <code>template</code> or <code>copy</code> module to deploy a unique <code>index.html</code> to each server that displays its own hostname.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 4: Docker & Git -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 4: SCM & Dockerization</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">15 Marks</span>
+                </div>
+                <p class="text-slate-600 mb-4">Prepare the application source code and its container environment.</p>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a new public repository on your GitHub account. Fork/Clone <code>github.com/sreejuzzz/novavi</code> into your new repo.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a <code>Dockerfile</code> in the root of the project to containerize the Node.js app (use <code>node:alpine</code>).</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Build the image locally and verify it runs on port <code>3000</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 5: Jenkins CI/CD -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 5: CI/CD Pipeline (Jenkins)</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">15 Marks</span>
+                </div>
+                <p class="text-slate-600 mb-4">Automate the build process using Jenkins.</p>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Install Jenkins on your local machine or a dedicated server. Install the <b>Docker</b> and <b>Pipeline</b> plugins.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a Jenkins Pipeline job linked to the GitHub repo created in Task 4.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Define a <code>Jenkinsfile</code> with two stages: <b>Build</b> (Docker build) and <b>Test</b> (verify container starts).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 6: K8s -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 6: Orchestration (Kubernetes)</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">20 Marks</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Create a <code>deployment.yaml</code> with 3 replicas of your <code>novavi</code> app.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Expose the application via a <b>NodePort</b> service.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Demonstrate a rolling update: change the image tag in the YAML and apply it without downtime.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 7: Monitoring -->
+            <div class="task-card bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-slate-800">Task 7: Monitoring</h3>
+                    <span class="bg-slate-100 px-3 py-1 rounded-full text-sm font-semibold text-slate-600">10 Marks</span>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Configure <b>Prometheus</b> to scrape metrics from one of the AWS instances using Node Exporter.</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" class="mt-1.5 h-4 w-4 rounded border-gray-300 text-blue-600">
+                        <p class="text-sm">Import a basic System Dashboard in <b>Grafana</b> to visualize CPU and Memory usage.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Submit Section -->
+        <footer class="mt-12 text-center pb-20">
+            <button onclick="finishExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition-all transform hover:scale-105">
+                Complete Assessment
+            </button>
+            <p class="text-slate-400 text-sm mt-4">Submit your GitHub Repo URL and Screenshot PDF to Sreejith MS.</p>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-[100] p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl text-center border-t-8 border-indigo-500">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">Assessment Submitted!</h2>
+            <p class="text-slate-600 mb-6">You have completed the Level 1 DevOps Practical V2. Your work will be reviewed by <b>Sreejith MS</b>.</p>
+            <button onclick="closeModal()" class="bg-indigo-900 text-white px-8 py-3 rounded-xl font-bold">Back to Review</button>
+        </div>
+    </div>
+
+    <script>
+        // Timer Logic: 3 hours
+        let time = 3 * 60 * 60; 
+        const timerElement = document.getElementById('timer');
+
+        const countdown = setInterval(() => {
+            const hours = Math.floor(time / 3600);
+            const minutes = Math.floor((time % 3600) / 60);
+            const seconds = time % 60;
+
+            timerElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+            if (time <= 0) {
+                clearInterval(countdown);
+                timerElement.classList.remove('text-yellow-400');
+                timerElement.classList.add('text-red-500');
+                timerElement.textContent = "TIME EXPIRED";
+            } else {
+                time--;
+            }
+        }, 1000);
+
+        function finishExam() {
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
