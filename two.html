@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevOps REST Exam — Synnefo Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f3ee;
+    --accent: #e8420a;
+    --accent2: #1a4fff;
+    --muted: #8a8880;
+    --border: #dedad4;
+    --card-bg: #ffffff;
+    --tag-bg: #eeebe5;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Syne', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: 3rem 4rem 2rem;
+    border-bottom: 1px solid var(--border);
+    gap: 2rem;
+  }
+
+  .masthead-left { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .masthead-institute {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .masthead-title {
+    font-family: var(--display);
+    font-size: clamp(2.4rem, 5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .masthead-title span { color: var(--accent); }
+
+  .masthead-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .meta-value {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .masthead-right { display: flex; align-items: flex-end; justify-content: flex-end; }
+
+  .score-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 90px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+  }
+
+  .score-badge .num {
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .score-badge .denom {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── INSTRUCTION BANNER ── */
+  .instructions {
+    margin: 2.5rem 4rem;
+    padding: 1.75rem 2rem;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .instr-item { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  .instr-icon {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,243,238,0.45);
+    margin-bottom: 0.15rem;
+  }
+
+  .instr-text {
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--paper);
+  }
+
+  /* ── SECTION HEADING ── */
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    padding: 0 4rem;
+    margin-top: 3.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 4rem 2rem;
+  }
+
+  /* ── TASK CARD ── */
+  .tasks-grid {
+    padding: 0 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 0 4rem 1rem;
+  }
+
+  .task-card {
+    background: var(--card-bg);
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    transition: background 0.15s;
+  }
+
+  .task-card:hover { background: #faf9f6; }
+
+  .task-num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .task-body { display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .task-title {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .task-desc {
+    font-size: 0.83rem;
+    color: #3a3836;
+    line-height: 1.6;
+  }
+
+  .task-desc strong { font-weight: 500; color: var(--ink); }
+
+  .task-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.25rem; }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--tag-bg);
+    color: var(--muted);
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+  }
+
+  .tag.hot { background: #fff0ec; color: var(--accent); }
+  .tag.blue { background: #edf0ff; color: var(--accent2); }
+
+  /* ── PIPELINE SECTION ── */
+  .pipeline-tabs {
+    margin: 0 4rem 2rem;
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .pipeline-tab {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    background: var(--card-bg);
+    border: none;
+    font-family: var(--display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .pipeline-tab:last-child { border-right: none; }
+
+  .pipeline-tab.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .pipeline-tab .tab-sub {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.58rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-top: 0.15rem;
+    opacity: 0.6;
+  }
+
+  .pipeline-content { display: none; }
+  .pipeline-content.active { display: block; }
+
+  /* ── FOOTER ── */
+  .exam-footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .footer-left {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
+
+  .footer-sig {
+    font-family: var(--display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── ACCENT LINE ── */
+  .accent-rule {
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 100%);
+    margin: 0;
+  }
+
+  /* ── PRINT / PDF HINT ── */
+  .print-hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    padding: 0.6rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: #faf9f6;
+  }
+
+  .print-hint::before {
+    content: '⌘P';
+    background: var(--tag-bg);
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.6rem;
+    color: var(--ink);
+  }
+
+  /* ── BONUS BOX ── */
+  .bonus-box {
+    margin: 0 4rem 2rem;
+    padding: 1.5rem 2rem;
+    border: 1.5px dashed var(--accent);
+    background: #fff8f6;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .bonus-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: fit-content;
+    align-self: center;
+  }
+
+  .bonus-content { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .bonus-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .bonus-desc { font-size: 0.82rem; line-height: 1.6; color: #3a3836; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .masthead, .section-heading, .section-divider,
+    .tasks-grid, .pipeline-tabs,
+    .instructions, .bonus-box, .exam-footer, .print-hint {
+      margin-left: 1.25rem;
+      margin-right: 1.25rem;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+    .masthead { grid-template-columns: 1fr; }
+    .masthead-right { justify-content: flex-start; }
+    .masthead-title { font-size: 2.2rem; }
+    .task-card { grid-template-columns: 2rem 1fr; }
+    .section-heading { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+
+  @media print {
+    .print-hint { display: none; }
+    body::before { display: none; }
+    .task-card:hover { background: white; }
+    .pipeline-content { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="accent-rule"></div>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-left">
+    <div class="masthead-institute">Synnefo Solutions · Ernakulam · DevOps Department</div>
+    <h1 class="masthead-title">Mock REST<br><span>Exam</span></h1>
+    <div class="masthead-meta">
+      <div class="meta-item">
+        <span class="meta-label">Date</span>
+        <span class="meta-value" id="exam-date">—</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duration</span>
+        <span class="meta-value">3 Hours</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Total Marks</span>
+        <span class="meta-value">100</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Level</span>
+        <span class="meta-value">Intermediate</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Base Repo</span>
+        <span class="meta-value">Fork of SreejuZzz/agy</span>
+      </div>
+    </div>
+  </div>
+  <div class="masthead-right">
+    <div class="score-badge">
+      <span class="num">100</span>
+      <span class="denom">Marks</span>
+    </div>
+  </div>
+</header>
+
+<!-- PRINT HINT -->
+<div class="print-hint">Use Ctrl+P / Cmd+P to print or save as PDF for distribution</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+  <div class="instr-item">
+    <span class="instr-icon">// Rule 01</span>
+    <span class="instr-text">All tasks must be committed to a public GitHub repository. Share the repo link before the exam ends.</span>
+  </div>
+  <div class="instr-item">
+    <span class="instr-icon">// Rule 02</span>
+    <span class="instr-text">Each task builds on the previous. Complete them in order — partial credit is awarded for incomplete stages.</span>
+  </div>
+  <div class="instr-item">
+    <span class="instr-icon">// Rule 03</span>
+    <span class="instr-text">For the CI/CD section, choose either Jenkins or GitHub Actions. You are not required to implement both.</span>
+  </div>
+  <div class="instr-item">
+    <span class="instr-icon">// Rule 04</span>
+    <span class="instr-text">All Kubernetes manifests must be declared in YAML. No Helm charts unless specified. Remember to <strong>stop your EC2 instance</strong> immediately after submission to avoid unnecessary charges.</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION A — DOCKER
+══════════════════════════════════════════ -->
+
+<div class="section-heading">
+  <span class="section-num">Section A</span>
+  <span class="section-title">Containerisation with Docker</span>
+</div>
+<div class="section-divider" style="margin:0 4rem 2rem;"></div>
+
+<div class="tasks-grid">
+
+  <!-- Task A1 -->
+  <div class="task-card">
+    <span class="task-num">A1</span>
+    <div class="task-body">
+      <div class="task-title">Clone & Inspect the Application</div>
+      <div class="task-desc">
+        Fork and clone the repository <strong>github.com/SreejuZzz/agy</strong> into your own GitHub account. 
+        Inspect the project structure, identify the build toolchain (Vite), entry point, output directory, and all static assets. 
+        In your repo's <strong>README.md</strong>, add a section titled <em>"Container Strategy"</em> explaining how you plan to serve the built static files in a container and why you chose that approach.
+      </div>
+      <div class="task-tags">
+        <span class="tag">git</span>
+        <span class="tag">vite</span>
+        <span class="tag">static site</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task A2 -->
+  <div class="task-card">
+    <span class="task-num">A2</span>
+    <div class="task-body">
+      <div class="task-title">Write a Production-Grade Dockerfile</div>
+      <div class="task-desc">
+        Write a <strong>multi-stage Dockerfile</strong> at the root of the project. 
+        <br><br>
+        <strong>Stage 1 (builder):</strong> Use <code>node:20-alpine</code>, copy source files, run <code>npm install</code> and <code>npm run build</code> to produce the <code>/dist</code> folder.<br>
+        <strong>Stage 2 (runner):</strong> Use <code>nginx:1.27-alpine</code>, copy only the <code>/dist</code> output from Stage 1 into <code>/usr/share/nginx/html</code>. Expose port <code>80</code>. The final image must contain <em>no Node.js runtime</em>.
+      </div>
+      <div class="task-tags">
+        <span class="tag">dockerfile</span>
+        <span class="tag">multi-stage</span>
+        <span class="tag">nginx</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task A3 -->
+  <div class="task-card">
+    <span class="task-num">A3</span>
+    <div class="task-body">
+      <div class="task-title">Run, Verify & Push to Docker Hub</div>
+      <div class="task-desc">
+        Run the image locally and verify the site loads at <code>http://localhost:8080</code>.
+        Then tag and push the image to your <strong>Docker Hub</strong> account. 
+        Your image tag must follow the pattern: <code>dockerhub-username/agy-portfolio:v1</code>. 
+        Include a screenshot of the running container and the Docker Hub image page in your README.
+      </div>
+      <div class="task-tags">
+        <span class="tag">docker run</span>
+        <span class="tag">docker push</span>
+        <span class="tag">docker hub</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task A4 -->
+  <div class="task-card">
+    <span class="task-num">A4</span>
+    <div class="task-body">
+      <div class="task-title">Write a docker-compose.yml</div>
+      <div class="task-desc">
+        Write a <strong>docker-compose.yml</strong> file that defines a service for the portfolio app using your Docker Hub image. 
+        The compose file must: map host port <code>8080</code> → container port <code>80</code>, set a <code>restart: always</code> policy, and include a named volume for nginx logs at <code>/var/log/nginx</code>. 
+        Run it with <code>docker compose up -d</code> and confirm the app is accessible.
+      </div>
+      <div class="task-tags">
+        <span class="tag">compose</span>
+        <span class="tag">volumes</span>
+        <span class="tag">restart policy</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION B — KUBERNETES
+══════════════════════════════════════════ -->
+
+<div class="section-heading">
+  <span class="section-num">Section B</span>
+  <span class="section-title">Orchestration with Kubernetes</span>
+</div>
+<div class="section-divider" style="margin:0 4rem 2rem;"></div>
+
+<div class="tasks-grid">
+
+  <!-- Task B1 -->
+  <div class="task-card">
+    <span class="task-num">B1</span>
+    <div class="task-body">
+      <div class="task-title">Create a Kubernetes Deployment Manifest</div>
+      <div class="task-desc">
+        Write a YAML file <code>k8s/deployment.yaml</code> that defines a <strong>Deployment</strong> for the portfolio app. 
+        Requirements: namespace <code>portfolio</code>, <strong>3 replicas</strong>, image pulled from your Docker Hub, container port <code>80</code>, resource requests of <code>64Mi / 50m</code> and limits of <code>128Mi / 100m</code>, and a <strong>RollingUpdate</strong> strategy with <code>maxUnavailable: 1</code> and <code>maxSurge: 1</code>. 
+        <strong>Note:</strong> You will apply this manifest in Section C once your cluster is running. For now, write and commit the YAML only.
+      </div>
+      <div class="task-tags">
+        <span class="tag">deployment</span>
+        <span class="tag">replicas</span>
+        <span class="tag">resource limits</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task B2 -->
+  <div class="task-card">
+    <span class="task-num">B2</span>
+    <div class="task-body">
+      <div class="task-title">Expose via a Service & Ingress</div>
+      <div class="task-desc">
+        Write <code>k8s/service.yaml</code> exposing the Deployment as a <strong>ClusterIP</strong> Service on port <code>80</code>. 
+        Then write <code>k8s/ingress.yaml</code> using the <strong>nginx ingress controller</strong> to route external HTTP traffic to the service. 
+        Once applied in Section C, the app must be reachable via the EC2 Public IP through the Minikube ingress — document this URL in your README.
+      </div>
+      <div class="task-tags">
+        <span class="tag">service</span>
+        <span class="tag">clusterip</span>
+        <span class="tag">ingress</span>
+        <span class="tag">nginx ingress</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task B3 -->
+  <div class="task-card">
+    <span class="task-num">B3</span>
+    <div class="task-body">
+      <div class="task-title">Configure a Horizontal Pod Autoscaler (HPA)</div>
+      <div class="task-desc">
+        Write <code>k8s/hpa.yaml</code> that creates an <strong>HPA</strong> targeting your Deployment. 
+        Min replicas: <code>2</code>, Max replicas: <code>6</code>, target CPU utilisation: <code>60%</code>. 
+        Once the cluster is running in Section C, confirm the HPA is active with <code>kubectl get hpa -n portfolio</code> and include the output in your README. 
+        The Metrics Server will already be enabled via the Minikube addon in Section C.
+      </div>
+      <div class="task-tags">
+        <span class="tag">hpa</span>
+        <span class="tag">autoscaling</span>
+        <span class="tag">metrics server</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task B4 -->
+  <div class="task-card">
+    <span class="task-num">B4</span>
+    <div class="task-body">
+      <div class="task-title">Add a ConfigMap for Nginx</div>
+      <div class="task-desc">
+        Create a <strong>ConfigMap</strong> in <code>k8s/configmap.yaml</code> that stores a custom <code>nginx.conf</code> snippet enabling <strong>gzip compression</strong> for the static assets. 
+        Mount this ConfigMap into the Deployment as a volume, overriding the default <code>/etc/nginx/conf.d/default.conf</code>. 
+        Verify gzip is active by checking response headers: <code>Content-Encoding: gzip</code>.
+      </div>
+      <div class="task-tags">
+        <span class="tag">configmap</span>
+        <span class="tag">volume mount</span>
+        <span class="tag">nginx config</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION C — EC2 + MINIKUBE & MONITORING
+══════════════════════════════════════════ -->
+
+<div class="section-heading">
+  <span class="section-num">Section C</span>
+  <span class="section-title">EC2 Infrastructure &amp; Monitoring</span>
+</div>
+<div class="section-divider" style="margin:0 4rem 2rem;"></div>
+
+<!-- Instance spec notice -->
+<div style="margin: 0 4rem 2rem; padding: 1.25rem 1.75rem; border: 1px solid var(--border); background: var(--card-bg); display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+  <div>
+    <div style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Minimum Requirement</div>
+    <div style="font-family:var(--display);font-size:1rem;font-weight:700;color:var(--ink);">t3.small</div>
+    <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.2rem;">2 vCPU · 2 GB RAM · Ubuntu 22.04 LTS</div>
+    <div style="font-family:var(--mono);font-size:0.68rem;color:var(--accent);margin-top:0.3rem;">⚠ Minikube may be unstable at this size</div>
+  </div>
+  <div>
+    <div style="font-family:var(--mono);font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Preferred Instance</div>
+    <div style="font-family:var(--display);font-size:1rem;font-weight:700;color:var(--ink);">t3.medium</div>
+    <div style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);margin-top:0.2rem;">2 vCPU · 4 GB RAM · Ubuntu 22.04 LTS</div>
+    <div style="font-family:var(--mono);font-size:0.68rem;color:var(--accent2);margin-top:0.3rem;">✓ Recommended — stable for Minikube + monitoring stack</div>
+  </div>
+</div>
+
+<div class="tasks-grid">
+
+  <!-- Task C1 -->
+  <div class="task-card">
+    <span class="task-num">C1</span>
+    <div class="task-body">
+      <div class="task-title">Provision the EC2 Instance with Terraform</div>
+      <div class="task-desc">
+        Create a <code>terraform/</code> directory in your repository with three files: <code>main.tf</code>, <code>variables.tf</code>, and <code>outputs.tf</code>.<br><br>
+        Your Terraform configuration must provision: a <strong>default VPC Security Group</strong> with inbound rules open on ports <code>22</code>, <code>80</code>, <code>8080</code>, <code>9090</code>, and <code>3000</code>; and an <strong>EC2 instance</strong> in region <code>ap-south-1</code> using the <strong>Ubuntu 22.04 LTS AMI</strong>.<br><br>
+        Instance sizing must be defined as a variable — default value <code>t3.medium</code>, with a description noting that <code>t3.small</code> is the minimum but may cause Minikube instability. The <code>outputs.tf</code> must export the instance's <strong>public IP</strong> and <strong>public DNS</strong>. Run <code>terraform init</code>, <code>terraform plan</code>, and <code>terraform apply</code> to provision the instance. Commit all <code>.tf</code> files (never <code>.tfstate</code>) to the repository.
+      </div>
+      <div class="task-tags">
+        <span class="tag">terraform</span>
+        <span class="tag">ec2</span>
+        <span class="tag">security group</span>
+        <span class="tag">variables</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task C2 -->
+  <div class="task-card">
+    <span class="task-num">C2</span>
+    <div class="task-body">
+      <div class="task-title">Bootstrap the EC2 Instance</div>
+      <div class="task-desc">
+        SSH into the EC2 instance provisioned by Terraform using the public IP from <code>terraform output</code>. Install <strong>Docker, kubectl, and Minikube</strong>. Start Minikube using <code>--driver=docker</code> with <strong>2 CPUs and 3800MB RAM</strong> allocated. Enable the <strong>metrics-server</strong> and <strong>ingress</strong> addons. Verify all system pods are in <code>Running</code> state and document the <code>minikube ip</code> output in your README.
+      </div>
+      <div class="task-tags">
+        <span class="tag">ssh</span>
+        <span class="tag">minikube</span>
+        <span class="tag">docker driver</span>
+        <span class="tag">addons</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task C3 -->
+  <div class="task-card">
+    <span class="task-num">C3</span>
+    <div class="task-body">
+      <div class="task-title">Deploy the Application into the Cluster</div>
+      <div class="task-desc">
+        Create the namespaces <code>portfolio</code> and <code>monitoring</code>. Re-apply all your Section B manifests — Deployment, Service, Ingress, HPA, and ConfigMap — into the <code>portfolio</code> namespace. Confirm all 3 pods are in <code>Running</code> state. Access the portfolio app in your browser using the EC2 instance's <strong>Public IP</strong> via the Minikube NodePort or ingress. Document the working URL in your README.
+      </div>
+      <div class="task-tags">
+        <span class="tag">namespaces</span>
+        <span class="tag">kubectl apply</span>
+        <span class="tag">public ip</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task C4 -->
+  <div class="task-card">
+    <span class="task-num">C4</span>
+    <div class="task-body">
+      <div class="task-title">Deploy Prometheus &amp; Grafana</div>
+      <div class="task-desc">
+        Write <code>monitoring/prometheus.yaml</code> deploying Prometheus into the <code>monitoring</code> namespace — include a <strong>ConfigMap</strong> with a <code>prometheus.yml</code> scrape config using Kubernetes service discovery, a <strong>Deployment</strong> with the <code>prom/prometheus:latest</code> image, and a <strong>NodePort Service</strong> on port <code>9090</code>.<br><br>
+        Write <code>monitoring/grafana.yaml</code> deploying Grafana with the <code>grafana/grafana:latest</code> image and a <strong>NodePort Service</strong> on port <code>3000</code>. Access both UIs via the EC2 Public IP. In Grafana (credentials: <code>admin / admin</code>), add Prometheus as a data source using its in-cluster service URL and confirm the green <em>"Data source is working"</em> status. Include screenshots of both UIs in your README.
+      </div>
+      <div class="task-tags">
+        <span class="tag">prometheus</span>
+        <span class="tag">grafana</span>
+        <span class="tag">scrape config</span>
+        <span class="tag">nodeport</span>
+        <span class="tag hot">required</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task C5 -->
+  <div class="task-card">
+    <span class="task-num">C5</span>
+    <div class="task-body">
+      <div class="task-title">Build a Pod Metrics Dashboard</div>
+      <div class="task-desc">
+        In Grafana, create a new dashboard with <strong>two panels</strong>:<br><br>
+        <strong>Panel 1</strong> — CPU usage per pod for the <code>portfolio</code> namespace.<br>
+        <strong>Panel 2</strong> — Memory usage per pod for the same namespace.<br><br>
+        Set both panels to auto-refresh every <strong>10 seconds</strong>. Export the dashboard as a <strong>JSON file</strong>, save it as <code>monitoring/dashboard.json</code>, and commit it to your repository. Include a screenshot of the live dashboard in your README.
+      </div>
+      <div class="task-tags">
+        <span class="tag">dashboard</span>
+        <span class="tag">promql</span>
+        <span class="tag">cpu &amp; memory</span>
+        <span class="tag">json export</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SECTION D — CI/CD
+══════════════════════════════════════════ -->
+
+<div class="section-heading">
+  <span class="section-num">Section D</span>
+  <span class="section-title">CI/CD Pipeline</span>
+</div>
+<div class="section-divider" style="margin:0 4rem 2rem;"></div>
+
+<p style="padding: 0 4rem; font-size:0.82rem; color:var(--muted); font-family:var(--mono); margin-bottom:1.5rem; letter-spacing:0.05em;">
+  ↓ CHOOSE ONE pipeline below. You are assessed on only one choice.
+</p>
+
+<div class="pipeline-tabs">
+  <button class="pipeline-tab active" onclick="switchTab('jenkins')">
+    Jenkins
+    <span class="tab-sub">Installed on EC2</span>
+  </button>
+  <button class="pipeline-tab" onclick="switchTab('gha')">
+    GitHub Actions
+    <span class="tab-sub">Cloud-native CI/CD</span>
+  </button>
+</div>
+
+<!-- JENKINS TASKS -->
+<div class="pipeline-content active" id="tab-jenkins">
+  <div class="tasks-grid">
+
+    <div class="task-card">
+      <span class="task-num">D1a</span>
+      <div class="task-body">
+        <div class="task-title">Install &amp; Configure Jenkins on the EC2 Instance</div>
+        <div class="task-desc">
+          On the same EC2 instance provisioned in Section C, install <strong>Jenkins (LTS)</strong> alongside Java 17. Add the <code>jenkins</code> user to the <code>docker</code> group so pipeline stages can build images. Copy the Minikube <code>kubeconfig</code> into the Jenkins home directory and set correct ownership so <code>kubectl</code> works within pipelines. Install the required plugins: <em>Docker Pipeline, Kubernetes CLI, Git</em>. Ensure Jenkins is accessible via the EC2 Public IP on port <code>8080</code>. Document the Jenkins URL and admin password retrieval command in your README.
+        </div>
+        <div class="task-tags">
+          <span class="tag">jenkins</span><span class="tag">ec2</span><span class="tag">minikube</span><span class="tag">kubeconfig</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <span class="task-num">D2a</span>
+      <div class="task-body">
+        <div class="task-title">Write a Declarative Jenkinsfile</div>
+        <div class="task-desc">
+          Commit a <code>Jenkinsfile</code> to the root of your repo with a <strong>declarative pipeline</strong> containing these stages in order:
+          <br><br>
+          <strong>1. Checkout</strong> — clone from GitHub<br>
+          <strong>2. Build Image</strong> — <code>docker build -t agy-portfolio:${BUILD_NUMBER}</code><br>
+          <strong>3. Push Image</strong> — push to <strong>Docker Hub</strong> using stored Jenkins credentials<br>
+          <strong>4. Deploy to K8s</strong> — <code>kubectl set image</code> to update the running Deployment with the new image tag<br>
+          <strong>5. Verify</strong> — <code>kubectl rollout status</code> to confirm zero-downtime rollout
+        </div>
+        <div class="task-tags">
+          <span class="tag">jenkinsfile</span><span class="tag">declarative</span><span class="tag">stages</span><span class="tag hot">required</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <span class="task-num">D3a</span>
+      <div class="task-body">
+        <div class="task-title">Trigger & Evidence</div>
+        <div class="task-desc">
+          Configure a <strong>GitHub Webhook</strong> to trigger the pipeline on every push to the <code>main</code> branch. 
+          Make a small visible change to <code>index.html</code>, push it, and confirm the pipeline runs end-to-end automatically. 
+          Submit screenshots of: the Jenkins build log, the Docker Hub image with the new tag, and the updated site accessible via the EC2 Public IP.
+        </div>
+        <div class="task-tags">
+          <span class="tag">webhook</span><span class="tag">trigger</span><span class="tag">evidence</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- GITHUB ACTIONS TASKS -->
+<div class="pipeline-content" id="tab-gha">
+  <div class="tasks-grid">
+
+    <div class="task-card">
+      <span class="task-num">D1b</span>
+      <div class="task-body">
+        <div class="task-title">Create the Workflow File</div>
+        <div class="task-desc">
+          Create <code>.github/workflows/deploy.yml</code>. The workflow must trigger on <strong>push to <code>main</code></strong>. 
+          Define two jobs: <strong><code>build-and-push</code></strong> and <strong><code>deploy</code></strong> (with <code>needs: build-and-push</code>). 
+          Use <code>ubuntu-latest</code> as the runner. Store all secrets (<code>DOCKER_USERNAME</code>, <code>DOCKER_PASSWORD</code>, <code>KUBE_CONFIG</code>) in GitHub repo Secrets.
+        </div>
+        <div class="task-tags">
+          <span class="tag">github actions</span><span class="tag">workflow</span><span class="tag">secrets</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <span class="task-num">D2b</span>
+      <div class="task-body">
+        <div class="task-title">Build, Push & Deploy Steps</div>
+        <div class="task-desc">
+          In the <code>build-and-push</code> job, use the <strong>docker/build-push-action</strong> to build and push the image tagged as <code>:${{ github.sha }}</code>. 
+          In the <code>deploy</code> job, use <strong>azure/setup-kubectl</strong> and decode the <code>KUBE_CONFIG</code> secret to configure kubectl — this secret must be the base64-encoded contents of the <code>~/.kube/config</code> file from your EC2 Minikube instance, with the server address updated to the EC2 Public IP. Then run <code>kubectl set image</code> to update the Deployment with the new SHA-tagged image.
+        </div>
+        <div class="task-tags">
+          <span class="tag">build-push-action</span><span class="tag">sha tag</span><span class="tag">kubectl</span><span class="tag hot">required</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="task-card">
+      <span class="task-num">D3b</span>
+      <div class="task-body">
+        <div class="task-title">Trigger & Evidence</div>
+        <div class="task-desc">
+          Push a visible change to <code>main</code> and confirm the Actions workflow runs end-to-end. 
+          Submit screenshots of: the successful workflow run (both jobs green), the Docker Hub image with the commit SHA tag, and the updated portfolio accessible via the EC2 Public IP.
+        </div>
+        <div class="task-tags">
+          <span class="tag">evidence</span><span class="tag">screenshots</span><span class="tag">end-to-end</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     BONUS
+══════════════════════════════════════════ -->
+
+<div class="bonus-box">
+  <span class="bonus-label">Bonus</span>
+  <div class="bonus-content">
+    <div class="bonus-title">+10 Marks — Remote State &amp; Multi-Resource Terraform</div>
+    <div class="bonus-desc">
+      Extend your existing Terraform configuration to store state remotely in an <strong>S3 bucket</strong> with <strong>DynamoDB locking</strong>. Add a <code>backend "s3"</code> block to your <code>main.tf</code>, create the S3 bucket and DynamoDB table manually (or via a separate bootstrap script), and run <code>terraform init -migrate-state</code> to move existing state to the remote backend. Additionally, extend the configuration to also provision an <strong>S3 bucket for Docker image layer caching</strong> as a second resource. All changes must be committed. Awarded only if Sections A–D are already complete.
+    </div>
+    <div class="task-tags" style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem;">
+      <span class="tag blue">s3 backend</span>
+      <span class="tag blue">dynamodb locking</span>
+      <span class="tag blue">remote state</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="exam-footer">
+  <div class="footer-left">
+    Synnefo Solutions · Ernakulam, Kerala<br>
+    DevOps Department · Intermediate Batch<br>
+    <span style="color:var(--accent)">All work to be submitted via GitHub repository link</span>
+  </div>
+  <div class="footer-sig">Sreejith M S</div>
+</footer>
+
+<div class="accent-rule"></div>
+
+<script>
+  // Set today's date dynamically
+  const d = new Date();
+  const fmt = d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+  document.getElementById('exam-date').textContent = fmt;
+
+  // Tab switcher
+  function switchTab(tab) {
+    document.querySelectorAll('.pipeline-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.pipeline-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
